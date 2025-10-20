@@ -1,0 +1,142 @@
+### GraphQL Server URL
+@baseUrl = http://localhost:4000
+
+### Variables
+@liftId = summit
+@liftStatus = OPEN
+
+### Get All Lifts
+POST {{baseUrl}}/
+Content-Type: application/json
+
+{
+  "query": "query { allLifts { id name status capacity night elevationGain } }"
+}
+
+###
+
+### Get Lift by ID
+POST {{baseUrl}}/
+Content-Type: application/json
+
+{
+  "query": "query GetLiftById($id: ID!) { findLiftById(id: $id) { id name status capacity night elevationGain trailAccess { id name } } }",
+  "variables": {
+    "id": "{{liftId}}"
+  }
+}
+
+###
+
+### Set Lift Status - Open Summit
+POST {{baseUrl}}/
+Content-Type: application/json
+
+{
+  "query": "mutation SetLiftStatus($liftId: ID!, $liftStatus: LiftStatus!) { setLiftStatus(id: $liftId, status: $liftStatus) { lift { id name status capacity elevationGain } changed } }",
+  "variables": {
+    "liftId": "summit",
+    "liftStatus": "OPEN"
+  }
+}
+
+###
+
+### Set Lift Status - Close Panorama
+POST {{baseUrl}}/
+Content-Type: application/json
+
+{
+  "query": "mutation SetLiftStatus($liftId: ID!, $liftStatus: LiftStatus!) { setLiftStatus(id: $liftId, status: $liftStatus) { lift { id name status capacity elevationGain } changed } }",
+  "variables": {
+    "liftId": "panorama",
+    "liftStatus": "CLOSED"
+  }
+}
+
+###
+
+### Set Lift Status - Hold Astra Express
+POST {{baseUrl}}/
+Content-Type: application/json
+
+{
+  "query": "mutation SetLiftStatus($liftId: ID!, $liftStatus: LiftStatus!) { setLiftStatus(id: $liftId, status: $liftStatus) { lift { id name status capacity elevationGain night } changed } }",
+  "variables": {
+    "liftId": "astra-express",
+    "liftStatus": "HOLD"
+  }
+}
+
+###
+
+### Set Lift Status - Parameterized (use variables at top)
+POST {{baseUrl}}/
+Content-Type: application/json
+
+{
+  "query": "mutation SetLiftStatus($liftId: ID!, $liftStatus: LiftStatus!) { setLiftStatus(id: $liftId, status: $liftStatus) { lift { id name status capacity elevationGain night } changed } }",
+  "variables": {
+    "liftId": "{{liftId}}",
+    "liftStatus": "{{liftStatus}}"
+  }
+}
+
+###
+
+### Get All Trails
+POST {{baseUrl}}/
+Content-Type: application/json
+
+{
+  "query": "query { allTrails { id name status difficulty groomed trees } }"
+}
+
+###
+
+### Set Trail Status
+POST {{baseUrl}}/
+Content-Type: application/json
+
+{
+  "query": "mutation SetTrailStatus($trailId: ID!, $trailStatus: TrailStatus!) { setTrailStatus(id: $trailId, status: $trailStatus) { id name status difficulty groomed trees } }",
+  "variables": {
+    "trailId": "blue-bird",
+    "trailStatus": "CLOSED"
+  }
+}
+
+###
+
+### Get Lift Count
+POST {{baseUrl}}/
+Content-Type: application/json
+
+{
+  "query": "query { liftCount }"
+}
+
+###
+
+### Get Trail Count
+POST {{baseUrl}}/
+Content-Type: application/json
+
+{
+  "query": "query { trailCount }"
+}
+
+###
+
+### Complex Query - Lift with Trail Access
+POST {{baseUrl}}/
+Content-Type: application/json
+
+{
+  "query": "query GetLiftWithTrails($id: ID!) { findLiftById(id: $id) { id name status capacity night elevationGain trailAccess { id name status difficulty groomed } } }",
+  "variables": {
+    "id": "jolly-roger"
+  }
+}
+
+###
